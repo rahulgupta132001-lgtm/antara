@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: antara-engine
+    runtime: python
+    plan: free
+    buildCommand: python -m zipfile -e Antara.zip . && pip install -r antara/requirements.txt gunicorn==27.0.1
+    startCommand: gunicorn --chdir antara --bind 0.0.0.0:$PORT --workers 1 app:app
+    healthCheckPath: /api/places
+    envVars:
+      - key: ANTARA_FRONTEND_ORIGIN
+        value: https://antara.kesug.com
+      - key: PYTHON_VERSION
+        value: 3.11.11
